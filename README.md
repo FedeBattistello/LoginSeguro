@@ -1,182 +1,184 @@
-# Login Application
+# Aplicación de Inicio de Sesión
 
-A simple login application built with Node.js, Express, and JWT for authentication.
+Una aplicación simple de inicio de sesión construida con Node.js, Express y JWT para autenticación.
 
-## Features
+## Características
 
-- User registration and login
-- Email and password validation
-- Password minimum length of 8 characters
-- Password hashing using bcrypt
-- JWT-based authentication
-- Local storage of tokens
-- Protected dashboard view
-- Logout functionality
-- Visual error and success messages
-- Duplicate user prevention
-- Backend organized with routes and controllers
-- Simple in-memory database (for demonstration)
-- Responsive design suitable for students
-- No plain text password storage
-- No sensitive information exposed in server responses
+- Registro e inicio de sesión de usuarios
+- Validación de email y contraseña
+- Longitud mínima de contraseña de 8 caracteres
+- Hash de contraseñas utilizando bcrypt
+- Autenticación basada en JWT
+- Almacenamiento local de tokens
+- Vista de panel protegido
+- Funcionalidad de cierre de sesión
+- Mensajes de error y éxito visuales
+- Prevención de usuarios duplicados
+- Backend organizado con rutas y controladores
+- Base de datos en memoria simple (para demostración)
+- Diseño responsive adecuado para estudiantes
+- No almacenamiento de contraseñas en texto plano
+- No exposición de información sensible en las respuestas del servidor
 
-## Prerequisites
+## Requisitos previos
 
-- Node.js (v14 or higher)
-- npm (Node Package Manager)
+- Node.js (v14 o superior)
+- npm (Administrador de Paquetes de Node)
 
-## Installation
+## Instalación
 
-1. Clone or download this repository
-2. Navigate to the project directory
-3. Install dependencies:
+1. Clone o descargue este repositorio
+2. Navegue al directorio del proyecto
+3. Instale las dependencias:
    ```
    npm install
    ```
 
-## Running the Application
+## Ejecución de la Aplicación
 
-To start the server:
+Para iniciar el servidor:
 ```
 npm start
 ```
 
-For development with auto-restart:
+Para desarrollo con reinicio automático:
 ```
 npm run dev
 ```
 
-The application will be available at `http://localhost:3000`
+La aplicación estará disponible en `http://localhost:3000`
 
-## Project Structure
+## Estructura del Proyecto
 
 ```
 login-app/
 ├── public/
-│   ├── index.html      # Main HTML file
-│   ├── styles.css      # CSS styling
-│   └── app.js          # Frontend JavaScript
-├── server.js           # Backend server with Express
-├── package.json        # Project dependencies and scripts
-└── README.md           # This file
+│   ├── index.html      # Archivo HTML principal
+│   ├── styles.css      # Estilos CSS
+│   └── app.js          # JavaScript frontend
+├── server.js           # Servidor backend con Express
+├── package.json        # Dependencias del proyecto y scripts
+└── README.md           # Este archivo
 ```
 
-## How It Works
+## Cómo funciona
 
 ### Backend (server.js)
-- Uses Express.js for handling HTTP requests
-- Implements JWT authentication middleware
-- Uses bcrypt for password hashing
-- Stores users in memory (for demonstration purposes)
-- Provides API endpoints for:
-  - `/api/register` - User registration
-  - `/api/login` - User login
-  - `/api/dashboard` - Protected dashboard route
-  - `/api/logout` - Logout endpoint
+
+- Utiliza Express.js para manejar solicitudes HTTP
+- Implementa middleware de autenticación JWT
+- Usa bcrypt para el hash de contraseñas
+- Almacena usuarios en memoria (para fines de demostración)
+- Proporciona puntos finales de API para:
+  - `/api/register` - Registro de usuario
+  - `/api/login` - Inicio de sesión de usuario
+  - `/api/dashboard` - Ruta de panel protegido
+  - `/api/logout` - Endpoint de cierre de sesión
 
 ### Frontend (public/)
-- HTML/CSS/JavaScript for the user interface
-- Local storage for JWT tokens
-- Form validation
-- Protected routes handling
-- Responsive design
 
-## Security Notes
+- HTML/CSS/JavaScript para la interfaz de usuario
+- Almacenamiento local para tokens JWT
+- Validación de formularios
+- Manejo de rutas protegidas
+- Diseño responsive
 
-⚠️ **Important**: This application is for educational purposes only.
+## Notas de seguridad
 
-- The JWT secret is hardcoded and should be stored in environment variables in production
-- The user storage is in-memory and reset when the server restarts
-- For production use, replace with a proper database (MongoDB, PostgreSQL, etc.)
-- Add HTTPS in production
-- Implement proper error logging
-- Add rate limiting to prevent brute force attacks
+⚠️ **Importante**: Esta aplicación es solo para fines educativos.
 
-## API Endpoints
+- El secreto JWT está hardcodeado y debería almacenarse en variables de entorno en producción
+- El almacenamiento de usuarios está en memoria y se reinicia cuando el servidor se reinicia
+- Para uso en producción, reemplace con una base de datos adecuada (MongoDB, PostgreSQL, etc.)
+- Implemente HTTPS en producción
+- Agregue registro adecuado de errores
+- Implemente limitación de tasa para prevenir ataques de fuerza bruta
+
+## Puntos finales de la API
 
 ### POST `/api/register`
-Register a new user
+Registrar un nuevo usuario
 
-**Request Body:**
+**Cuerpo de la solicitud:**
 ```json
 {
-  "email": "user@example.com",
-  "password": "password123"
+  "email": "usuario@ejemplo.com",
+  "password": "contraseña123"
 }
 ```
 
-**Response:**
+**Respuesta:**
 ```json
 {
-  "message": "User registered successfully",
+  "message": "Usuario registrado exitosamente",
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
   "user": {
     "id": 1,
-    "email": "user@example.com"
+    "email": "usuario@ejemplo.com"
   }
 }
 ```
 
 ### POST `/api/login`
-Login an existing user
+Iniciar sesión de un usuario existente
 
-**Request Body:**
+**Cuerpo de la solicitud:**
 ```json
 {
-  "email": "user@example.com",
-  "password": "password123"
+  "email": "usuario@ejemplo.com",
+  "password": "contraseña123"
 }
 ```
 
-**Response:**
+**Respuesta:**
 ```json
 {
-  "message": "Login successful",
+  "message": "Inicio de sesión exitoso",
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
   "user": {
     "id": 1,
-    "email": "user@example.com"
+    "email": "usuario@ejemplo.com"
   }
 }
 ```
 
 ### GET `/api/dashboard`
-Access protected dashboard (requires JWT token in Authorization header)
+Acceder al panel protegido (requiere token JWT en el encabezado de Autorización)
 
-**Headers:**
+**Encabezados:**
 ```
 Authorization: Bearer <token>
 ```
 
-**Response:**
+**Respuesta:**
 ```json
 {
-  "message": "Welcome to your dashboard",
+  "message": "Bienvenido a tu panel",
   "user": {
     "id": 1,
-    "email": "user@example.com"
+    "email": "usuario@ejemplo.com"
   }
 }
 ```
 
 ### POST `/api/logout`
-Logout user (client-side token removal)
+Cerrar sesión del usuario (eliminación del token del lado del cliente)
 
-**Response:**
+**Respuesta:**
 ```json
 {
-  "message": "Logged out successfully"
+  "message": "Cerrado sesión exitosamente"
 }
 ```
 
-## Browser Compatibility
+## Compatibilidad con navegadores
 
-This application uses modern web features and works best in:
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
+Esta aplicación utiliza características web modernas y funciona mejor en:
+- Chrome (última versión)
+- Firefox (última versión)
+- Safari (última versión)
+- Edge (última versión)
 
-## License
+## Licencia
 
-This project is open source and available for educational use.
+Este proyecto es de código abierto y está disponible para uso educativo.
