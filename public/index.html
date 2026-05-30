@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Form -->
+        <div id="login-form" class="form-box active">
+            <h2>Iniciar Sesión</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="input-group">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit">Iniciar Sesión</button>
+                <p class="form-toggle" id="showRegister">¿No tienes cuenta? Regístrate</p>
+                <div id="loginMessage"></div>
+            </form>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" class="form-box">
+            <h2>Registrarse</h2>
+            <form id="registerForm">
+                <div class="input-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="input-group">
+                    <label for="registerPassword">Contraseña</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit">Registrarse</button>
+                <p class="form-toggle" id="showLogin">¿Ya tienes cuenta? Inicia sesión</p>
+                <div id="registerMessage"></div>
+            </form>
+        </div>
+
+        <!-- Dashboard (protected view) -->
+        <div id="dashboard" class="dashboard-box">
+            <h2>Panel de Usuario</h2>
+            <div class="user-info">
+                <p>Email: <span id="userEmail"></span></p>
+            </div>
+            <button id="logoutBtn">Cerrar Sesión</button>
+            <div id="dashboardMessage"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
